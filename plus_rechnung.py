@@ -11,19 +11,18 @@ for i in range(nr_rech):
     y = random.randrange(0,15)
     z = random.choice(zeichen)
 
+    if x <y and z == "-":
+        x, y = y,x
 
-    if x >= y:
-        res = input(f'{x} - {y} = ')
-    else:
-        res = input(f'{y} + {x} = ')
+    res = input(f'{x} {z} {y} = ')
     
     try:
         # if int(res) == x+y:
-        if int(res) == abs(x+y):
+        if int(res) == eval(f"{x} {z} {y}"):
             print('\U0001F44D')
             score += 1
         else:
-            print('\U00002639')
+            print('\U0001F44E')
     except:
         print('cannot understand the result')
 
@@ -33,9 +32,3 @@ print(
     f'du hast {score} richtig ( von {nr_rech} rechnungen).\n'
     f'{star}'
 )
-
-
-
-import random
-x,y = 2,3
-eval("x+y")
